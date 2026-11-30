@@ -1,0 +1,1 @@
+For a beta test report, add your completed copy of [the report template](https://github.com/shaggyrs6-netizen/windows-canary/blob/main/test-reports/TEMPLATE.md) in `test-reports/`. Give the PR a short title such as “Beta test: tray icon after laptop sleep”. A written report is enough.
