@@ -1,10 +1,10 @@
-# Testing Windows Canary 0.1.0-beta.1
+# Testing Windows Canary 0.1.0-beta.2
 
 This unsigned beta is for Windows 11 x64. Compare the installer's SHA-256 with the release's `SHA256SUMS` before running it. Windows may show an unknown-publisher warning. The installer runs per user.
 
 ## Five-minute first run
 
-1. Open Windows Canary from Start. In **Settings**, check the version. Background checks run every five minutes by default while Canary is running. You can switch them off here.
+1. Open Windows Canary from Start. In **Settings**, confirm the version is **0.1.0-beta.2** and choose **Check for updates**. Expect “You’re up to date” while this beta is current. A newer version offers **View release on GitHub**. Background checks run every five minutes by default while Canary is running. You can switch them off here.
 2. Open **Directory**, type or select your country, search for a provider and choose **Add favourite**. For a provider of your own, choose **Add custom service** and enter its name and public status-page URL.
 3. Choose **Enable alerts** on an official feed. Provider links without feeds open their own outage or support pages. The first successful check establishes a quiet baseline.
 4. In **Test alerts**, send a test notification. Look for **Windows Canary** as the sender and try **Open status page**. This uses a sample incident.

@@ -1,8 +1,8 @@
 # Windows Canary
 
-![Windows Canary beta with the yellow radar canary](artwork/windows-canary-beta-thumbnail.png)
+![Windows Canary beta with the yellow radar canary](artwork/windows-canary-beta-2-thumbnail.png)
 
-**[Download the Windows 11 x64 beta](https://github.com/shaggyrs6-netizen/windows-canary/releases/tag/v0.1.0-beta.1)** · [Five-minute test guide](TESTING.md)
+**[Download the Windows 11 x64 beta](https://github.com/shaggyrs6-netizen/windows-canary/releases/tag/v0.1.0-beta.2)** · [Five-minute test guide](TESTING.md)
 
 **Looking for physical Windows 11 x64 laptops and desktops.** Canary has been tested in a Windows 11 Pro VM. We especially need someone to put a laptop to sleep, wake it, and check that the bird is still in the tray, feed checks resume and the same incident does not trigger a second alert. Please report bugs and successful hardware tests by **opening a pull request** with a short written report. [How to send a test report](TESTING.md#report-your-results-in-a-pull-request)
 
@@ -12,7 +12,9 @@ The bird shows the state of alert-enabled services: yellow for no selection, gre
 
 ## Install on Windows 11 x64
 
-Run `Windows-Canary-0.1.0-beta.1-Setup-x64.exe` and open **Windows Canary** from Start. The per-user installer includes the runtime. Launching it from Start again opens the existing panel. Quit from the tray before upgrading or uninstalling. To remove the app, use Windows **Settings → Apps → Installed apps**. Preferences survive reinstalls.
+Run `Windows-Canary-0.1.0-beta.2-Setup-x64.exe` and open **Windows Canary** from Start. The per-user installer includes the runtime. Launching it from Start again opens the existing panel. Quit from the tray before upgrading or uninstalling. To remove the app, use Windows **Settings → Apps → Installed apps**. Preferences survive reinstalls. In **Settings**, choose **Check for updates** to compare your installed version with published releases, including betas. If a newer version is available, **View release on GitHub** opens its release notes and downloads.
+
+![Checking for releases in Windows Canary Settings](screenshots/beta-2-update-settings.png)
 
 ## Choose a country or add a service
 
@@ -38,6 +40,6 @@ Preferences are saved per user under the app's local data directory, in `prototy
 
 ## Build the installer
 
-With Python 3.11+ and NSIS 3 on a Linux build host, run `python packaging/build.py dist/Windows-Canary-0.1.0-beta.1-Setup-x64.exe`. The builder checks each pinned x64 runtime download against its SHA-256 digest. It generates a per-user offline installer and uninstaller. See [screenshots](screenshots/) for the Windows VM captures.
+With Python 3.11+ and NSIS 3 on a Linux build host, run `python packaging/build.py dist/Windows-Canary-0.1.0-beta.2-Setup-x64.exe`. The builder checks each pinned x64 runtime download against its SHA-256 digest. It generates a per-user offline installer and uninstaller. See [screenshots](screenshots/) for the Windows VM captures.
 
 The catalogue, parsing and incident rules and tray bird geometry are adapted from the v0.4.1 MIT source. The Netherlands directory includes contributions by @tolixx. The canary artwork comes from Lee Shand's MIT-licensed Omarchy Canary. See LICENSE.

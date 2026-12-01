@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 import feeds
 from notifications import Notifications
 from indicator import bird, indicator
+from updates import UpdateCheck
 
 
 def normal(text):
@@ -132,6 +133,7 @@ class Dashboard(QWidget):
         settings_layout = QVBoxLayout(options)
         version = Path(__file__).with_name("VERSION").read_text().strip()
         settings_layout.addWidget(QLabel(f"Windows Canary {version}"))
+        settings_layout.addWidget(UpdateCheck(version))
         self.tabs.addTab(options, "Settings")
         self.toggles = {}
         for key, label in (("background", "Check every 5 minutes while Canary is running"),

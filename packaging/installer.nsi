@@ -1,6 +1,6 @@
 Unicode true
 Name "Windows Canary ${BETA_VERSION}"
-VIProductVersion "0.1.0.1"
+VIProductVersion "0.1.0.2"
 VIAddVersionKey "ProductName" "Windows Canary"
 VIAddVersionKey "ProductVersion" "${BETA_VERSION}"
 VIAddVersionKey "FileVersion" "${BETA_VERSION}"
