@@ -16,6 +16,8 @@ Run `Windows-Canary-0.1.0-beta.2-Setup-x64.exe` and open **Windows Canary** from
 
 ![Checking for releases in Windows Canary Settings](screenshots/beta-2-update-settings.png)
 
+[Update available](screenshots/beta-2-update-available.png) · [Up to date after installing beta.2](screenshots/beta-2-up-to-date.png)
+
 ## Choose a country or add a service
 
 Open **Directory → Country**, type the country name and press Enter, or pick it from the list. Search by provider name or alias. Choose **Add custom service**, enter its name, then its public status-page URL. Canary adds it to favourites. Recognised feeds offer alerts. Other pages open as provider links.
