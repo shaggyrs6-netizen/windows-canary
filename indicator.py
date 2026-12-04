@@ -1,4 +1,4 @@
-"""Omarchy Canary v0.4.1 bar indicator, drawn at Windows tray sizes."""
+"""Omarchy Canary v0.4.3 bar indicator, drawn at Windows tray sizes."""
 from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 
@@ -10,7 +10,9 @@ def indicator(rows, now):
     selected = [r for r in rows if r.get("alert")]
     known = [r for r in selected if r["healthKnown"] and now - r["checked"] <= 900]
     affected = [r for r in known if r["active"]]
-    unknown = [r for r in selected if r not in known]
+    awaiting = [r for r in known if r["missingActive"]]
+    notices = [r for r in selected if r.get("noticeOnly") and r.get("checkSucceeded") and now - r["checked"] <= 900]
+    unknown = [r for r in selected if r not in known and r not in notices]
     stale = sum(bool(r["missingActive"] or r["cachedActive"] and r in unknown) for r in selected)
     level, detail = "neutral", "No services selected for alerts"
     if affected:
@@ -18,15 +20,21 @@ def indicator(rows, now):
         detail = f"{len(affected)} selected service{'s' if len(affected) > 1 else ''} affected"
         if unknown:
             detail += f" · {len(unknown)} without current status"
-    elif unknown or stale:
+    elif unknown:
         level = "unknown"
-        count = len(unknown) or stale
+        count = len(unknown)
         detail = f"Status unavailable for {count} selected service{'s' if count > 1 else ''}"
-    elif selected:
-        level, detail = "green", "No active incidents reported for selected services"
+    elif awaiting:
+        detail = "Feeds checked · previous incidents awaiting confirmation"
+    elif known:
+        level = "green"
+        detail = "No active incidents reported for selected status feeds" if notices else "No active incidents reported for selected services"
+    elif notices:
+        detail = "Public notices checked"
     if stale:
         detail += f" · {stale} cached incident feed{'s' if stale > 1 else ''}"
     lines = [r["name"] for r in affected] + ["Unavailable: " + r["name"] for r in unknown]
+    lines.extend("Awaiting confirmation: " + r["name"] for r in awaiting)
     return level, bool(stale), "\n".join([detail, *lines])
 
 

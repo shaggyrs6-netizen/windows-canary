@@ -167,7 +167,7 @@ class Dashboard(QWidget):
         self.completed.connect(self.finish)
         self.custom_ready.connect(self.finish_custom)
         self.timer = QTimer(self)
-        self.timer.setInterval(300000)
+        self.timer.setInterval(feeds.POLL_INTERVAL * 1000)
         self.timer.setTimerType(Qt.PreciseTimer)
         self.timer.timeout.connect(lambda: self.refresh("poll"))
         if self.state.get("background"):
@@ -236,7 +236,7 @@ class Dashboard(QWidget):
                 changes = []
                 feeds.refresh(snapshot, command in ("refresh", "probe"), commit=changes.append,
                               selected_only=command == "poll" and not snapshot.get("showAll"),
-                              reopen=command == "open")
+                              reopen=command == "open", polling=command == "poll")
                 self.completed.emit(next(iter(changes), None), "")
             except Exception as exc:
                 self.completed.emit(None, str(exc))
@@ -273,11 +273,15 @@ class Dashboard(QWidget):
             self.paint_indicator(level, stale, detail)
         text = detail.splitlines()[0]
         if model["attempt"]:
-            text += " · Checked " + dt.datetime.fromtimestamp(model["attempt"]).strftime("%H:%M")
+            text += "\nLast refresh attempt " + dt.datetime.fromtimestamp(model["attempt"]).strftime("%H:%M:%S")
         if model["allFeedsFailed"]:
-            text += " · No feeds reachable"
+            count = model["failedBatchSize"]
+            if count:
+                text += f"\n{count} status feed{'s' if count != 1 else ''} didn’t respond in the last feed check."
+            else:
+                text += "\nNo feeds responded in the last feed check."
         if model["probe"]:
-            text += " · Connection " + model["connection"]
+            text += "\nConnection check: " + model["connection"]
         self.summary.setText(text)
         categories = ["All categories", *model["categories"]]
         if [self.category.itemText(i) for i in range(self.category.count())] != categories:

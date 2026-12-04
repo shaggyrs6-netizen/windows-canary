@@ -17,7 +17,7 @@ PACKAGES = [
     ("https://files.pythonhosted.org/packages/aa/29/e77f3fba5337f2d98f977eece0fd24cda6cf7d83be2699514d2ca1d34f6c/shiboken6-6.8.3-cp39-abi3-win_amd64.whl",
      "bca3a94513ce9242f7d4bbdca902072a1631888e0aa3a8711a52cc5dbe93588f"),
 ]
-APP_FILES = ("canary.py", "dashboard.py", "feeds.py", "indicator.py", "notifications.py", "updates.py",
+APP_FILES = ("canary.py", "dashboard.py", "feeds.py", "indicator.py", "notifications.py", "updates.py", "wake_watch.py",
              "countries.json", "notification-icon.png", "LICENSE", "README.md", "VERSION", "TESTING.md")
 
 
